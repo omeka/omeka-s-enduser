@@ -8,6 +8,9 @@ Once activated on the [modules](index.md) tab of the admin dashboard, Activity L
 
 Activity Log is only accessible to users at the Global Admin and Supervisor levels. Only Global Admin can erase Activity Log data.  
 
+!!! note 
+    The Activity Log database table can get very large when the module has been active for a long time. We recommend [deleting older records regularly](#delete-events), and keeping no more than the last few months of records at any time. 
+
 ## View events
 
 Activity Log will record events when it is active. The table will reflect all changes made in the installation, by all users. The table is displayed in reverse-chronological order (newest events at the top). It only lists events that modify (create, update, and delete). It does not include read-only events (such as searching). 
