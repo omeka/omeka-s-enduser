@@ -135,15 +135,21 @@ Once the import Status reaches "Complete", you will be able to click through to 
 
 Once you have successfully launched an import, the main screen for the module will list that action on a table of attempted imports. That table includes the label for the import, the root endpoint, the snapshot status, the import status, and the owner of the import.
 
+### Delete an import
+
+If you have finished the import and are ready to work with your items (as in the case of a website migration), we recommend you delete the import record before deactivating and uninstalling the plugin. Imports in this module can get very large, as they can store records of thousands of remote objects indefinitely. 
+
+If you are not planning to synchronize your local items to their remote sources again, it is best to manually delete each import by editing it and clicking the red "Delete" button in the top bar of the screen. 
+
 ### Edit an import
 
 While an import might have technically been successful, you might have suffered some data loss due to mapping between the remote installation and the local installation. You can edit the import to remediate that data loss. Begin the edit process by clicking on the pencil icon to the right of the import label of your choice. You will then have the opportunity to update your configurations, retake your snapshot, update your mappings, and re-execute your import.
 
 ### Repeat an import
 
-You may have an import that needs to be re-run to capture new resources from remote installation. In this case you can edit the import to retake the snapshot and execute a new import.
+You may have an import that needs to be re-run to capture new resources from a remote installation. In this case you can edit the import to retake the snapshot and execute a new import.
 
-The import is not a two-way synchronization, so changes made to the local items are not pushed to the remote items. Note also that the module does not preserve local changes after subsequent imports. Imported items will always reflect their state on the remote installation at the time of the snapshot. **Do not run a subsequent import if you need to preserve local changes.**
+The import is not a two-way synchronization, so changes you may have made to the local items are not pushed to the remote items. Note also that the module does not preserve local changes after subsequent imports. Imported items will always reflect their state on the remote installation at the time of the snapshot. **Do not run a subsequent import if you need to preserve local changes.**
 
 You may begin the new import process by clicking on the pencil icon to the right of the label for the import of your choice.
 
