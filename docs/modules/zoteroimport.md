@@ -1,17 +1,21 @@
 # Zotero Import
 
-The [Zotero Import module](https://omeka.org/s/modules/ZoteroImport){target=_blank} allows you to connect an Omeka S instance to a Zotero library and import items from that library.
+The [Zotero Import module](https://omeka.org/s/modules/ZoteroImport){target=_blank} allows you to connect an Omeka S instance to a [Zotero library](https://www.zotero.org/) and import items from that library.
 
 ## Prepare your Zotero Library
+
 In order to import from a Zotero library, you must have API access to the library. To use Zotero Import, you will need the ID for the group or user:
 
-  * Individual IDs are found on the Feeds/API tab of your Zotero settings; there is a sentence stating “Your userID for use in API call is”.
-  * Group IDs are found on the Zotero group library page by looking at the URL of the library - it will be `zotero.org/groups/<number>`. If you go to `https://api.zotero.org/groups/<numer>`, you should get some information on that page.
+  * Individual IDs are found under the Security page of of your Zotero settings (at `https://zotero.org/settings/security`); look for the "Applications" subsection. There is a sentence that starts "**User ID**: Your user ID for use in API call is ________".
+  * Group IDs are found by looking at the URL of the Zotero group library - it will be `zotero.org/groups/_______`. 
+
+If you go to `https://api.zotero.org/groups/_______`, you should get some information on that page.
 
 You may also want to have the ID for a specific collection and an API key to import files. 
 
-* Collection keys appear in the url of a collection page - they are the alphanumeric sequence at the end of the url, following "collections/".
-* To generate an API key, go to Settings in your Zotero account, to the Feeds/API tab, and click the *Create new private key* link.
+* A collection key appears in the URL of a collection page; the alphanumeric identifier after "/collections" in the form `https://www.zotero.org/yourusername/collections/________/collection`.
+
+* To generate an API key, go to the Security page of of your Zotero settings (at `https://zotero.org/settings/security`); look for the "Applications" subsection, and click the "Create new private key" button.
 
 ## Import data
 
