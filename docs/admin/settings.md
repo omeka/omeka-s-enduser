@@ -4,7 +4,7 @@ Admin users may change the settings for the admin dashboard and general settings
 
 Global settings are only available to Global Administrator users.
 
-Settings are divided into five sections: **General**, **Display**, **Editing**, **Search**, and **Security** settings.
+Settings are divided into five sections: **General**, **Display**, **Editing**, **Search**, and **Security** settings. More sections can be added by modules. 
 
 ## General
 
@@ -18,6 +18,8 @@ Settings are divided into five sections: **General**, **Display**, **Editing**, 
 **Installation title**: Allows you to change the title for the Omeka S installation overall. This is what appears in the upper left-hand corner of the admin dashboard.
 
 **Time zone**: Sets the default time zone for the install, which will be used for error logging messages and to determine creation dates for items, item sets, and other materials on the install. This is a dropdown menu. 
+
+**Server URL**: Sets the server URL for the installation. The URL will be autodetected if left blank, but this can be less secure.
 
 **Locale**: A dropdown that lets you select from a dropdown of [available languages](https://www.transifex.com/omeka/omeka-s/){target=_blank} for the Omeka S core to change the language in which your installation's admin side displays.
 
