@@ -39,9 +39,13 @@ A hierarchy in Omeka S does not add metadata relationships to item sets (e.g., `
 
 ## Create a hierarchy
 
-In the "Modules" section of the sidebar, find the "Hierarchy" page. Click the "Add Hierarchy" button to start your first hierarchy.
+In the "Modules" section of the sidebar, find the "Hierarchy" page. 
 
-![Adding a new hierarchy on the Hierarchy page. Frop the top down: The page title is "Hierarchy". There is a button to "Add Hierarchy". There is a field to enter a "Hierarchy Label". There is a button to "Add grouping". An empty grouping has been added, which has a field for "Label" and a dropdown to choosen an item set.](modulesfiles/hierarchy_add.png)
+To add a hierarchy, you can either create one from scratch, or automatically build one from existing item set metadata. 
+
+![The Hierarchy creation page. The page title is "Hierarchy". There is a "Build hierarchy from metadata" section with a dropdown to choose an item set, with a "Build" button next to it. Then there is a button to "Add Hierarchy". There is a field to enter a "Hierarchy Label". There is a button to "Add grouping". An empty grouping has been added, which has a field for "Label" and a dropdown to choosen an item set.](modulesfiles/hierarchy_add.png)
+
+### From scratch
 
 You can optionally give your new hierarchy a label, or leave it blank. 
 
@@ -68,13 +72,40 @@ For example, you may wish to create a five-level archival organizational system 
 
 Every entry in the list above is a grouping with a label but no item set, except for the bottom-most level, which is set to the item set containing the relevant items in Omeka. 
 
-![An example Hierarchy screen is filled out. The first hierarchy is called "Room 1" and has one grouping, called "Shelf 1". The second hierarchy is called "Room 2" and contains "Shelf 5", which contains "Top Shelf" and "Middle Shelf". Middle Shelf contains "Box 1" and "Box 2". "Box 2" contains "Folder 1" and "Folder 2". Folder 2 is set to an item set called "Correspondence 1933-1937" and is shown to contain 62 items. The parent groupings of Folder 2 (Box 2, Middle Shelf, and Shelf 5) also contain 62 items, indicating that other groupings are not yet set to item sets containing items.](modulesfiles/hierarchy_admin.png)
+![An example Hierarchy, called "ABC Fonds", starts with grouping "Sous-Fonds 1", containing "Series 1", which contains "Sub-series 1". These groupings have no item sets. Under "Sub-series 1" are two folders, both set to item sets, and containing 57 and 61 items respectively.](modulesfiles/hierarchy_admin.png)
 
 You can create as many hierarchies as you wish, with as many levels as needed, and reuse your item sets wherever you wish. In this way you can create multiple points of access to your collections, according to different topics or browse methods. 
 
 If you delete a grouping (the trash can icon to the right), its children will not be deleted with it. Instead, they will be promoted up to the level of the deleted grouping. 
 
 Remember to save your changes before navigating away from the module page. 
+
+### Build from metadata
+
+You can build a hierarchy automatically from your item sets' metadata. The "Build" option relies on metadata fields that indicate relationships. The default properties for those relationships are:
+
+```
+'dcterms:isPartOf' => 'parent',
+'dcterms:hasPart' => 'child',
+'rico:isOrWasIncludedIn' => 'parent',
+'rico:includesOrIncluded' => 'child'
+```
+
+These fields are set in the `Module.php` file found in your installation, in the `/yourinstallation/modules/Hierarchy` directory. You can edit that file direclty to add more properties or remove the default ones. Follow the syntax provided: indicate the full vocabulary prefix and the machine-readable property name, and then include whether the relationship in the property indicates a parent or child to a given item set. 
+
+Item sets shown in the dropdown menu at the top of the Hierarchy page are those that already have a valid metadata relationship. Choose the highest level: that is, the item set under which you wish the hierarchy to be built. Then click "Build" and the module will create a hierarchy based on all the children from that chosen item set. 
+
+Once a relational metadata hierarchy has been automatically built, it can be "rebuilt" to update the hierarchy if there are changes to the metadata. This includes deleting an item set or removing one of the relationship values from its metadata. If a hierarchy is rebuilt the screen will show a green bar indicating what has been changed. 
+
+![An automatically built hierarchy showing two buttons under the label: "Add grouping" and "Rebuild Hierarchy".](modulesfiles/hierarchy_rebuild.png)
+
+Relationships do not need to be reciprocal: a parent item set does not need to link to a child, as long as the child links to the parent, and vice versa. You can check to see whether an item set is registering relationships by looking at the "Linked resources" tab on the item-set view page. 
+
+![An item set with no relational metadata set in its own metadata profile has two relationships on its "Linked resources" tab - one from a parent and one from a child.](modulesfiles/hierarchy_linkedResources.png)
+
+You can edit the automatically created hierarchy label for public display (instead of "Relational metadata (Item set title)"), and you can add custom labels for each grouping. Label changes will persist when the hierarchy is rebuilt. 
+
+Don't forget to save your changes before navigating away from this page. 
 
 ## Add a hierarchy to a site
 
