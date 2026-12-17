@@ -81,8 +81,15 @@ Settings are divided into five sections: **General**, **Display**, **Editing**, 
 	- Separate additions to the list with a comma.
 	- To return to defaults, click the "Restore default extensions" button.
 
-The final two fields relate to setting up [Google reCAPTCHA](https://www.google.com/recaptcha/intro/index.html){target=_blank} for your site. You will need both a site key and a secret key. Enter them in the corresponding fields after signing up with reCAPTCHA:
+The final field is for setting up a [CAPTCHA](){target=_blank} service for your site. 
 
-**reCAPTCHA site key** enables display of the widget on your install's sites.
+The options are:
 
-**reCAPTCHA secret key** allows communication between your install and reCAPTCHA's server. 
+- [reCAPTCHA](https://cloud.google.com/security/products/recaptcha){target=_blank} version 2
+- reCAPTCHA version 3
+- [hCAPTCHA](https://www.hcaptcha.com/){target=_blank}
+- [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/){target=_blank}.
+
+For each of the options, you will need both a site key and a secret key. Sign up with your provider of choice, then enter in your account information. The **Site key** enables display of the widget on your install's sites. The **Secret key** allows communication between your install and the provider's server. 
+
+reCAPTCHA version 3 has an extra field, the **reCAPTCHA v3 score threshold**, which allows you to set a bar for rejecting submitted comments. reCAPTCHA v3 scores each submission from 0.0 (likely a bot) to 1.0 (likely a human). Submissions that score below the threshold you set are rejected. The default is 0.5.
