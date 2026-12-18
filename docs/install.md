@@ -1,17 +1,16 @@
 # Installing
 
 ## System requirements
-In order to install Omeka S (latest version 4.2), you will need a server running the following:
+In order to install Omeka S (latest version 4.3), you will need a server running the following:
 
 - Linux
 - Apache (with [AllowOverride](https://httpd.apache.org/docs/2.4/mod/core.html#allowoverride){target=_blank} set to "All" and [mod_rewrite](http://httpd.apache.org/docs/current/mod/mod_rewrite.html){target=_blank} enabled)
 - MySQL, minimum version 5.7.9 **or** MariaDB, minimum version 10.2.6
-- PHP, minimum version 8.1, with the following extensions installed:
+- PHP, minimum version 8.2, with the following extensions installed:
 	- [PDO](https://www.php.net/manual/en/book.pdo.php){target=_blank}
 	- [pdo_mysql](http://php.net/manual/en/ref.pdo-mysql.php){target=_blank}
 	- [mbstring](https://www.php.net/manual/en/book.mbstring.php){target=_blank}, and
 	- [xml](https://www.php.net/manual/en/book.xml.php){target=_blank}. 
-- **PHP 8.4 is not supported in Omeka S 4.1 or earlier**, but is supported as of Omeka S 4.2 and later. 
 - Optional, to create thumbnails: one of the following:
 	- ImageMagick, minimum version 6.7.5
 	- the PHP `imagick` extension, or
