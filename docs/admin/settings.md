@@ -4,7 +4,7 @@ Admin users may change the settings for the admin dashboard and general settings
 
 Global settings are only available to Global Administrator users.
 
-Settings are divided into five sections: **General**, **Display**, **Editing**, **Search**, and **Security** settings.
+Settings are divided into five sections: **General**, **Display**, **Editing**, **Search**, and **Security** settings. More sections can be added by modules. 
 
 ## General
 
@@ -18,6 +18,8 @@ Settings are divided into five sections: **General**, **Display**, **Editing**, 
 **Installation title**: Allows you to change the title for the Omeka S installation overall. This is what appears in the upper left-hand corner of the admin dashboard.
 
 **Time zone**: Sets the default time zone for the install, which will be used for error logging messages and to determine creation dates for items, item sets, and other materials on the install. This is a dropdown menu. 
+
+**Server URL**: Sets the server URL for the installation. The URL will be autodetected if left blank, but this can be less secure.
 
 **Locale**: A dropdown that lets you select from a dropdown of [available languages](https://www.transifex.com/omeka/omeka-s/){target=_blank} for the Omeka S core to change the language in which your installation's admin side displays.
 
@@ -81,8 +83,15 @@ Settings are divided into five sections: **General**, **Display**, **Editing**, 
 	- Separate additions to the list with a comma.
 	- To return to defaults, click the "Restore default extensions" button.
 
-The final two fields relate to setting up [Google reCAPTCHA](https://www.google.com/recaptcha/intro/index.html){target=_blank} for your site. You will need both a site key and a secret key. Enter them in the corresponding fields after signing up with reCAPTCHA:
+The final field is for setting up a [CAPTCHA](){target=_blank} service for your site. 
 
-**reCAPTCHA site key** enables display of the widget on your install's sites.
+The options are:
 
-**reCAPTCHA secret key** allows communication between your install and reCAPTCHA's server. 
+- [reCAPTCHA](https://cloud.google.com/security/products/recaptcha){target=_blank} version 2
+- reCAPTCHA version 3
+- [hCAPTCHA](https://www.hcaptcha.com/){target=_blank}
+- [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/){target=_blank}.
+
+For each of the options, you will need both a site key and a secret key. Sign up with your provider of choice, then enter in your account information. The **Site key** enables display of the widget on your install's sites. The **Secret key** allows communication between your install and the provider's server. 
+
+reCAPTCHA version 3 has an extra field, the **reCAPTCHA v3 score threshold**, which allows you to set a bar for rejecting submitted comments. reCAPTCHA v3 scores each submission from 0.0 (likely a bot) to 1.0 (likely a human). Submissions that score below the threshold you set are rejected. The default is 0.5.
