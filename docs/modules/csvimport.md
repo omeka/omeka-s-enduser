@@ -718,11 +718,8 @@ Everything on the **Map to Omeka S data** tab will be the same. When you add a m
 For the data in this column, you need to include the full file name, including extension. So, for example, if you want to import a JPG file named "Jekyll_and_Hyde_Title", then the data in the media column of the CSV you are importing should be `Jekyll_and_Hyde_Title.jpg`.
 
 ### Mapping
-If you have [Mapping](mapping.md#csv-import-integration) (minimum version 1.1.0) installed and active, you will have additional options in the right-hand drawer when importing Items. Note that these options do not appear for any other import type, including Mixed Resources.
 
-![Add mapping drawer with additional options for latitude, longitude, and the boundaries of the map](../modules/modulesfiles/csvimport_mapping1.png)
-
-For more information, see the [section on the Mapping page](mapping.md#csv-import-integration).
+With the Mapping module active, item imports can also add map markers and default map bounds. See [importing coordinates with CSV Import](mapping.md#csv-import-integration) for setup, column mappings, and example values.
 
 ### Numeric Data Types
 If you have [Numeric Data Types](numericdatatypes.md) installed and active, it will add the option to set a column data type as numeric data.

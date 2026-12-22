@@ -187,29 +187,37 @@ The Mapping subsection added to the "User settings" tab provides options for the
 
 ### CSV Import integration
 
-Mapping is compatible with [CSV Import](csvimport.md) when importing items (but not when importing mixed resources).
+Activate Mapping 1.1.0 or later and [CSV Import](csvimport.md), then select **Items** as the import type. The mapping options are not available for other import types, including **Mixed resources**.
 
-If the two modules are enabled, your CSV Import process will have a new "Mapping" dropdown menu in the "Add mapping" sidebar when you are connecting a spreadsheet column to a property.
+On **Map to Omeka S data**, click the plus icon next to a column to open the **Add mapping** drawer, then open the **Mapping** dropdown.
 
-The "Mapping" dropdown menu includes three options for pinning the item geographically: "Latitude", "Longitude", and "Latitude/Longitude". Make sure your "Latitude/Longitude" values are separated with a slash (`/`) character. 
+![Mapping dropdown showing Latitude, Longitude, Latitude/Longitude, and Default Bounds](modulesfiles/csvimport_mapping1.png)
 
-These must all be supplied as numerical values, not degree: write northern latitudes as positive numbers and southern latitudes as negative numbers ("-90" to "90"), eastern longitudes as positive numbers and western longitudes as negative numbers ("-180" to "180").
+#### Import map markers
 
-!!! note 
-	The latitude and longitude fields cannot take multiple values, that is, you cannot bulk-import two or more markers for each item using these fields. You also cannot import multiple latitudes and longitudes using the "Append" method in CSV Import to import multiple rows of data onto the same item. You can add multiple values using the "Latitude/Longitude" field. This will take input in the form of `lat/long;lat/long`, where the semi-colon is the multivalue separator you indicate in the CSV Import settings.
+Map two columns to **Latitude** and **Longitude**, or map one column to **Latitude/Longitude** and write each pair as `latitude/longitude`, for example `40.5/-3.7`. Use decimal degrees: latitude is between -90 and 90 (negative is south), and longitude is between -180 and 180 (negative is west).
 
-The "Default Bounds (sw_lng,sw_lat,ne_lng,ne_lat)" option allows you to set four corner coordinates for the map that displays for that item, in the format `sw_lng,sw_lat,ne_lng,ne_lat` (bottom left longitude, bottom left latitude, top right longitude, top right latitude). Map widths and heights display dynamically depending on the page and the browser window, so your four coordinates will be centered within the map and excess space will display either vertically or horizontally as applicable. **Be careful to provide longitudes first and latitudes second in your bounds values.**
+To import multiple markers on one item, use **Latitude/Longitude**. Set the **Multivalue separator** on the **Basic Settings** tab and check **Use multivalue separator** in that column's options. With a semicolon as the separator, one cell could contain `40.5/-3.7;40.6/-3.6`. Separate **Latitude** and **Longitude** columns only take one pair; **Append** with multiple rows for the same item is not an alternative.
+
+You cannot set marker labels or marker images or import the coordinates for map shapes using CSV Import.
+
+#### Set the default map bounds
+
+Map a column to **Default Bounds (sw_lng,sw_lat,ne_lng,ne_lat)**. Enter the southwest corner first, then the northeast corner, writing **longitude before latitude** for each corner. For example, `-5,39,-2,42` goes from longitude -5 and latitude 39 in the southwest to longitude -2 and latitude 42 in the northeast.
+
+Here is a CSV example with a marker inside those bounds. Map the `Marker` column to **Latitude/Longitude** and the `Bounds` column to **Default Bounds**. With the default comma delimiter and double-quote enclosure, quote the bounds so all four numbers stay in one cell.
+
+```csv
+dcterms:title,Marker,Bounds
+Example item,40.5/-3.7,"-5,39,-2,42"
+```
+
+The map may show extra space depending on the size and shape of the viewport. Markers outside the bounds do not expand the default view.
 
 !!! note
-	The default bounds field will not accept multiple values. You will encounter an error with your entire CSV Import process if you attempt to Append a second default bounds value to an item. At this time you will also encounter an error for the entire process if you attempt to Revise or Update an existing default bounds value on an item; the error message will not specify which rows worked successfully, but the log will identify the item where the process stopped by its unique ID. You must manually erase default bounds from each item individually if you wish to change those settings. Mapping properties do not appear in bulk-editing options.
+    Only one default bounds value is allowed per item. Appending a second value, or revising or updating an existing one, stops the import. The log identifies the item where processing stopped, not which rows succeeded. Clear the existing bounds manually before importing a replacement.
 
-For example, to pin an item near Madrid and set the map bounds around the country of Spain, you could provide two values: a marker latitude and longitude of "40.79864618/-3.645817429" and default bounds of "4.25300,43.95470,-12.12392,36.45605". 
-
-Note that the default bounds will ignore any location markers. For example, if you set bounds around Spain, but your item's marker is pinned to Antarctica, the map will display Spain and users will have to search for the marker manually.
-
-You cannot set marker labels or marker images in CSV Import. You cannot import the coordinates for map shapes in CSV Import. 
-
-You cannot [batch-edit](../content/items.md#batch-editing) mapping values after items are in your system, only edit them manually one item at a time, or batch-revise mapping data using CSV Import.
+Mapping values are not available in the [batch-editing form](../content/items.md#batch-editing). Edit each item individually or use CSV Import to revise mapping data, subject to the limits above.
 
 ## Add maps to a site
 
